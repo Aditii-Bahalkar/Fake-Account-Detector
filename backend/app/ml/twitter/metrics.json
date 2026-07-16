@@ -1,0 +1,36 @@
+{
+  "platform": "twitter",
+  "accuracy": 0.9929,
+  "precision": 1.0,
+  "recall": 0.9851,
+  "f1_score": 0.9925,
+  "roc_auc": 0.9989,
+  "confusion_matrix": {
+    "labels": [
+      "Real (0)",
+      "Fake (1)"
+    ],
+    "matrix": [
+      [
+        296,
+        0
+      ],
+      [
+        4,
+        264
+      ]
+    ]
+  },
+  "feature_importances": {
+    "posts_per_day": 0.3673,
+    "account_age_days": 0.2975,
+    "follower_count": 0.1713,
+    "listed_count": 0.0823,
+    "following_count": 0.067,
+    "bio_length": 0.012,
+    "has_profile_picture": 0.0027
+  },
+  "train_set_size": 2254,
+  "test_set_size": 564,
+  "trained_at": "2026-07-16T07:23:37.391055+00:00"
+}

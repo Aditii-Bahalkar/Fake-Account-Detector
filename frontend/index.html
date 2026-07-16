@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Account Detector</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>ScamRadar</h1>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Analyze an Account</h2>
+      <p class="subtitle">Choose a platform, then enter profile and behavior details to check if this account looks fake.</p>
+
+      <div class="form-group">
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="instagram">Instagram</option>
+          <option value="twitter">Twitter / X</option>
+        </select>
+      </div>
+
+      <form id="account-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="e.g. john_doe123" required>
+        </div>
+
+        <!-- ===== Instagram fields ===== -->
+        <div id="instagram-fields" class="platform-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="has_profile_picture">Has Profile Picture?</label>
+              <select id="has_profile_picture">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="is_private">Private Account?</label>
+              <select id="is_private">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="username_length">Username Length</label>
+              <input type="number" id="username_length" min="0" value="11">
+            </div>
+            <div class="form-group">
+              <label for="username_digit_count">Digits in Username</label>
+              <input type="number" id="username_digit_count" min="0" value="0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ig_bio_length">Bio Length (characters)</label>
+              <input type="number" id="ig_bio_length" min="0" value="40">
+            </div>
+            <div class="form-group">
+              <label for="media_count">Number of Posts</label>
+              <input type="number" id="media_count" min="0" value="20">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ig_follower_count">Follower Count</label>
+              <input type="number" id="ig_follower_count" min="0" value="300">
+            </div>
+            <div class="form-group">
+              <label for="ig_following_count">Following Count</label>
+              <input type="number" id="ig_following_count" min="0" value="250">
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Twitter fields ===== -->
+        <div id="twitter-fields" class="platform-fields hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tw_has_profile_picture">Has Profile Picture?</label>
+              <select id="tw_has_profile_picture">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tw_bio_length">Bio Length (characters)</label>
+              <input type="number" id="tw_bio_length" min="0" value="80">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="account_age_days">Account Age (days)</label>
+              <input type="number" id="account_age_days" min="1" value="900">
+            </div>
+            <div class="form-group">
+              <label for="statuses_count">Total Tweets Posted</label>
+              <input type="number" id="statuses_count" min="0" value="1200">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tw_follower_count">Follower Count</label>
+              <input type="number" id="tw_follower_count" min="0" value="500">
+            </div>
+            <div class="form-group">
+              <label for="tw_following_count">Following Count</label>
+              <input type="number" id="tw_following_count" min="0" value="300">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="listed_count">Public List Count</label>
+            <input type="number" id="listed_count" min="0" value="2">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Analyze Account</button>
+      </form>
+
+      <div id="result" class="result-box hidden"></div>
+
+      <div id="report" class="report-box hidden">
+        <div class="report-section">
+          <h3>🪪 Profile Analysis</h3>
+          <ul id="report-profile" class="signal-list"></ul>
+        </div>
+        <div class="report-section">
+          <h3>📊 Behavior Tracking</h3>
+          <ul id="report-behavior" class="signal-list"></ul>
+        </div>
+        <p id="report-summary" class="report-summary"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
